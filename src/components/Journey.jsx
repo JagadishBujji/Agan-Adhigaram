@@ -29,8 +29,8 @@ function Journey() {
         </h1>
       </div>
       <div className={`${classes.About} row container m-auto`}>
-        <img
-          src="./images/Ant.gif"
+        <img loading="lazy"
+          src="./images/Ant.webp"
           alt="heroimg1"
           className={classes.AntJourney}
         />

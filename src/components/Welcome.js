@@ -66,8 +66,8 @@ function Welcome() {
               alt="heroimg1"
               className={classes.crow}
             /> */}
-            <img
-              src="./images/Crow.gif"
+            <img loading="lazy"
+              src="./images/Crow.webp"
               alt="heroimg1"
               className={classes.crow}
             />
@@ -133,8 +133,8 @@ function Welcome() {
           </div>
           <div className={`${classes.welcomecolumn1} col-sm col-md-6 col-lg-6`}>
             <Fox fox={classes.fox} />
-            {/* <img
-              src="./images/Nari-2.gif"
+            {/* <img loading="lazy"
+              src="./images/Nari-2.webp"
               alt="heroimg1"
               className={classes.fox}
             /> */}

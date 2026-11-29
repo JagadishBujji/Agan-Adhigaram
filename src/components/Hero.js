@@ -53,8 +53,8 @@ function Hero() {
           loop
           autoplay
         ></dotlottie-player> */}
-        <img
-          src="./images/Website-illustration-for-mobile 5.gif"
+        <img loading="lazy"
+          src="./images/Website-illustration-for-mobile 5.webp"
           alt="heroimg1"
           float={"center"}
           className={classes.mainimagemobile}

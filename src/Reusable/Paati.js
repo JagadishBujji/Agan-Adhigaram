@@ -27,7 +27,7 @@ const Paati = (props) => {
         <source src="./images/Paati.mp4" type="video/mp4" />
       </video> */}
       {/* <button onClick={togglePlay}>{isPlaying ? "Pause" : "Play"}</button> */}
-      <img src="./images/Paati-2.gif" alt="heroimg1" className={props.class} />
+      <img loading="lazy" src="./images/Paati-2.webp" alt="heroimg1" className={props.class} />
     </div>
   );
 };
