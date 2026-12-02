@@ -3,8 +3,8 @@ const DEFAULT_PREORDER_MAX_QTY = 5;
 
 const isPreorder = (book) => Boolean(book && book.is_preorder);
 
-// pre-order books can be bought without stock
-const isOutOfStock = (book) => !isPreorder(book) && !(book.stock > 0);
+// stock of a pre-order book is the number of copies admin opens for pre-order
+const isOutOfStock = (book) => !(book.stock > 0);
 
 // maximum copies of a pre-order book in one order, set by admin (app/meta)
 function getPreorderMaxQty(meta) {

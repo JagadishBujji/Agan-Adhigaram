@@ -66,14 +66,35 @@ test("empty cart cannot place an order", () => {
 
 describe("pre-order books", () => {
   const preorderBook = {
-    stock: 0,
+    stock: 50,
     discount_price: 100,
     is_preorder: true,
     expected_delivery_date: 1800000000000,
     preorder_remark: "Signed copies",
   };
 
-  test("pre-order book can be ordered without stock", () => {
+  test("pre-order book with no copies left is removed", () => {
+    const result = reconcileCartWithStock(
+      [cart[0]],
+      { a: { ...preorderBook, stock: 0 } },
+      5,
+    );
+
+    expect(result.canPlaceOrder).toBe(false);
+    expect(result.removed).toHaveLength(1);
+  });
+
+  test("pre-order qty is lowered to the copies left when fewer than the limit", () => {
+    const result = reconcileCartWithStock(
+      [{ ...cart[0], qty: 4, total_price: 400 }],
+      { a: { ...preorderBook, stock: 2 } },
+      5,
+    );
+
+    expect(result.adjusted[0].qty).toBe(2);
+  });
+
+  test("pre-order book with copies left can be ordered", () => {
     const result = reconcileCartWithStock([cart[0]], { a: preorderBook }, 5);
 
     expect(result.canPlaceOrder).toBe(true);
