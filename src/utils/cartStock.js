@@ -2,7 +2,7 @@ import { DEFAULT_PREORDER_MAX_QTY, isPreorder } from "./preorder";
 
 // Compares the cart with the latest details of each book (booksById: { [bookId]: book doc })
 // removed - out of stock items, adjusted - items whose qty is lowered to the available stock / pre-order limit
-// pre-order books are not checked against the stock, only against the pre-order limit
+// pre-order books are checked against both the stock (copies open for pre-order) and the pre-order limit
 function reconcileCartWithStock(
   cartItems,
   booksById,
@@ -19,7 +19,7 @@ function reconcileCartWithStock(
       book && book.is_available !== false && book.status !== "draft";
     const stock = book ? parseInt(book.stock) || 0 : 0;
     const preorder = isPreorder(book);
-    const availableQty = preorder ? preorderMaxQty : stock;
+    const availableQty = preorder ? Math.min(preorderMaxQty, stock) : stock;
 
     // pre-order might be started/closed by admin after the book was added to the cart
     // price always comes from the latest book - the cart in localStorage may be old

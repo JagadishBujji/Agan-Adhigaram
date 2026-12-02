@@ -5,8 +5,9 @@ import {
   isOutOfStock,
 } from "./preorder";
 
-test("pre-order book is never out of stock", () => {
-  expect(isOutOfStock({ stock: 0, is_preorder: true })).toBe(false);
+test("book with no stock is out of stock, pre-order or not", () => {
+  expect(isOutOfStock({ stock: 0, is_preorder: true })).toBe(true);
+  expect(isOutOfStock({ stock: 5, is_preorder: true })).toBe(false);
   expect(isOutOfStock({ stock: 0 })).toBe(true);
   expect(isOutOfStock({ stock: -2, is_preorder: false })).toBe(true);
   expect(isOutOfStock({ stock: 3 })).toBe(false);
