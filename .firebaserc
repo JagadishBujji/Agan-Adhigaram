@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "agan-adhigaram"
+    "default": "agan-adhigaram",
+    "production": "agan-adhigaram",
+    "staging": "agan-adhigaram-staging"
   }
 }

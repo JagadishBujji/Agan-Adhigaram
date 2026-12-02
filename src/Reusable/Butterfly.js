@@ -27,7 +27,7 @@ const Butterfly = () => {
       >
         <source src="./images/Butterfly.mp4" type="video/mp4" />
       </video> */}
-      <img src="./images/Butterfly.gif" alt="butterfly" className="Butterfly" />
+      <img loading="lazy" src="./images/Butterfly.webp" alt="butterfly" className="Butterfly" />
       {/* <button onClick={togglePlay}>{isPlaying ? "Pause" : "Play"}</button> */}
     </div>
   );

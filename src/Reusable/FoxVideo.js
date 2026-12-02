@@ -27,7 +27,7 @@ const FoxVideo = () => {
         <source src="./images/Fox Cring.webm" type="video/webm" />
       </video> */}
       {/* <button onClick={togglePlay}>{isPlaying ? "Pause" : "Play"}</button> */}
-      <img src="./images/Fox-Cring.gif" alt="fox-crying" className="fox" />
+      <img loading="lazy" src="./images/Fox-Cring.webp" alt="fox-crying" className="fox" />
     </div>
   );
 };

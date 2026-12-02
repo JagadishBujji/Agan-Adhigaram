@@ -19,9 +19,9 @@ const PaymentSuccess = () => {
       {/* <video className="payment-success-fox" ref={videoRef} autoPlay loop muted>
         <source src="./images/fox_payment_success.webm" type="video/webm" />
       </video> */}
-      <img
+      <img loading="lazy"
         className="payment-success-fox"
-        src="./images/fox_payment_success.gif"
+        src="./images/fox_payment_success.webp"
         alt="payment-success-fox-dancing"
       />
       {/* <button onClick={togglePlay}>{isPlaying ? "Pause" : "Play"}</button> */}
