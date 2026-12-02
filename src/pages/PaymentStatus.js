@@ -14,6 +14,7 @@ import {
 import axios from "axios";
 import classes from "./PaymentStatus.module.css";
 import PaymentSuccess from "../Reusable/PaymentSuccess";
+import { Spinner, FailedIcon } from "../Reusable/StatusVisual";
 
 // payment reached a final state without success
 const FAILED_PAYMENT_CODES = ["PAYMENT_ERROR", "PAYMENT_DECLINED", "TIMED_OUT"];
@@ -154,22 +155,7 @@ const PaymentStatus = () => {
               Please don't close the website until payment is success or failed.
             </p>
             {/* payment loading*/}
-            <script
-              src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs"
-              type="module"
-            ></script>
-            <div className="loading" key="payment-pending">
-              <dotlottie-player
-                src="https://lottie.host/2ffbc400-cbca-4214-be86-9fcae02cdf2a/ImKw0dntL5.json"
-                background="transparent"
-                speed="1"
-                style={{ width: "500px", height: "500px" }}
-                direction="1"
-                mode="normal"
-                loop
-                autoplay
-              ></dotlottie-player>
-            </div>
+            <Spinner key="payment-pending" label="Waiting for the payment" />
             {/* payment loading*/}
           </>
         ) : status.code === "PAYMENT_SUCCESS" ? (
@@ -213,22 +199,7 @@ const PaymentStatus = () => {
                 : "Your payment could not be completed. Please try again."}
             </p>
             {/* payment failed*/}
-            <script
-              src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs"
-              type="module"
-            ></script>
-            <div className="loading" key="payment-failed">
-              <dotlottie-player
-                src="https://lottie.host/e385d37a-9f97-48e8-a1df-3b9f036242c4/tFNW6AxhAG.json"
-                background="transparent"
-                speed="1"
-                style={{ width: "500px", height: "500px" }}
-                direction="1"
-                mode="normal"
-                loop
-                autoplay
-              ></dotlottie-player>
-            </div>
+            <FailedIcon key="payment-failed" />
             {/* payment failed*/}
             <Button
               variant="outlined"
