@@ -242,3 +242,33 @@ code {
     top: 52%;
   }
 }
+
+/* payment status / page loading (src/Reusable/StatusVisual.js) */
+.aa-status-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 240px;
+}
+.aa-spinner {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 6px solid #fdf3e2;
+  border-top-color: #f19e38;
+  animation: aa-spin 0.9s linear infinite;
+}
+.aa-status-icon {
+  width: 96px;
+  height: 96px;
+}
+@keyframes aa-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aa-spinner {
+    animation-duration: 2.4s;
+  }
+}
