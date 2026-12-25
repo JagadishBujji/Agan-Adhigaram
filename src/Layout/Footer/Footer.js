@@ -1,3 +1,4 @@
+import FavoriteIcon from "@mui/icons-material/Favorite";
 import { Link, useLocation } from "react-router-dom";
 import classes from "./Footer.module.css";
 
@@ -97,7 +98,7 @@ const Footer = () => {
           </div>
 
           <p className={classes.copyright}>
-            copyright @Agan Adhigaram®.All rights reserved.
+            © {new Date().getFullYear()} Agan Adhigaram®. All rights reserved.
           </p>
           <p className={`${classes.footerpara1}`}>
             With love, Ramya and Sethu Ram, Chief Believers and Founders,
@@ -107,6 +108,18 @@ const Footer = () => {
             <Link to="/privacy-policy">Privacy Policy</Link>
           </p>
         </div>
+        {/* outside footercontent: the logo is positioned from its bottom edge */}
+        <p className={classes.credit}>
+          Made with{" "}
+          <FavoriteIcon titleAccess="love" className={classes.heart} /> by{" "}
+          <a
+            href="https://way2think.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Way2Think Technologies
+          </a>
+        </p>
       </div>
     </>
   );
