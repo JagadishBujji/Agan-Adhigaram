@@ -102,6 +102,26 @@
   padding-top: 60px;
 }
 
+.credit {
+  margin: 0;
+  padding: 12px 0;
+  text-align: center;
+  font-size: 14px;
+  font-family: "Poppins", sans-serif;
+  color: #000;
+}
+
+.credit a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.credit .heart {
+  font-size: 1.2em;
+  color: #c62828;
+  vertical-align: middle;
+}
+
 /* Mobile */
 @media only screen and (max-width: 767px) {
   .footerbg {
@@ -141,7 +161,8 @@
     left: 0;
     bottom: 120px;
   }
-  .footerpara1 {
+  .footerpara1,
+  .credit {
     font-size: 10px;
   }
   .socialmedia {
@@ -207,7 +228,8 @@
   .copyright{
     font-size: 26px;
   }
-  .footerpara1{
+  .footerpara1,
+  .credit {
     font-size: 30px;
   }
   .borderbottom{
